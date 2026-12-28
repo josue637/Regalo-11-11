@@ -121,10 +121,10 @@ function configureAccess() {
   }
   confirmWrap.hidden = diaryExists;
   confirmInput.required = !diaryExists;
-  accessTitle.textContent = diaryExists ? "Un momento\npara ti." : "Este diario\nes tuyo.";
+  accessTitle.textContent = diaryExists ? "Qué alegría\nverte de nuevo." : "Tu refugio\nsecreto.";
   accessDescription.textContent = diaryExists
-    ? "Escribe tu contraseña para volver a tu espacio."
-    : "Crea una contraseña para que solo tú puedas leer y escribir en tu diario. Elígela con cuidado: no se puede recuperar.";
+    ? "Escribe tu contraseña y vuelve a tu rincón entre la nieve."
+    : "Crea una contraseña para guardar aquí tus pensamientos. Solo tú podrás abrir este pequeño refugio.";
   accessSubmit.textContent = diaryExists ? "Abrir mi diario" : "Crear mi diario";
   passwordInput.autocomplete = diaryExists ? "current-password" : "new-password";
   todayDate.textContent = new Intl.DateTimeFormat("es", {

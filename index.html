@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f8f5ef">
-    <meta name="description" content="Un diario personal y privado, solo para ti.">
-    <title>Mi diario</title>
+    <meta name="theme-color" content="#dceef3">
+    <meta name="description" content="Tu diario personal, bajo la luz de la aurora.">
+    <title>Mi diario de invierno</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -20,51 +20,67 @@
 
     <main id="app" class="app" hidden>
       <section id="access-screen" class="access-screen" aria-labelledby="access-title">
-        <div class="brand-mark" aria-hidden="true">✳</div>
-        <p class="eyebrow">TU RINCÓN PERSONAL</p>
-        <h1 id="access-title">Un momento<br>para ti.</h1>
-        <p id="access-description" class="access-copy"></p>
-        <form id="access-form" class="access-form">
-          <label for="password">Contraseña</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" required>
-          <div id="confirm-wrap" class="confirm-wrap" hidden>
-            <label for="confirm-password">Repite tu contraseña</label>
-            <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password">
+        <div class="access-art">
+          <img src="assets/aurora-login.svg" alt="Aurora boreal sobre montañas nevadas y un bosque de pinos">
+          <div class="art-shade"></div>
+          <div class="access-art__caption">
+            <span class="brand-mark" aria-hidden="true">❄</span>
+            <p>UN REFUGIO BAJO LAS ESTRELLAS</p>
           </div>
-          <p id="access-error" class="error-message" role="alert" hidden></p>
-          <button id="access-submit" class="button button--primary" type="submit"></button>
-        </form>
-        <p class="privacy-note"><span aria-hidden="true">🔒</span> Tus palabras se guardan cifradas en este teléfono.</p>
+        </div>
+        <div class="access-content">
+          <p class="eyebrow">TU DIARIO PERSONAL</p>
+          <h1 id="access-title"></h1>
+          <p id="access-description" class="access-copy"></p>
+          <form id="access-form" class="access-form">
+            <label for="password">Tu contraseña</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <div id="confirm-wrap" class="confirm-wrap" hidden>
+              <label for="confirm-password">Repite tu contraseña</label>
+              <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password">
+            </div>
+            <p id="access-error" class="error-message" role="alert" hidden></p>
+            <button id="access-submit" class="button button--primary" type="submit"></button>
+          </form>
+          <p class="privacy-note"><span aria-hidden="true">✧</span> Tus palabras se guardan cifradas en este teléfono.</p>
+        </div>
       </section>
 
       <section id="journal-screen" class="journal-screen" aria-labelledby="journal-title" hidden>
-        <header class="topbar">
-          <div class="brand-small"><span aria-hidden="true">✳</span> mi diario</div>
-          <button id="lock-button" class="text-button" type="button">Cerrar diario</button>
+        <header class="journal-hero">
+          <img src="assets/aurora-journal.svg" alt="Lago de hielo bajo una aurora boreal entre montañas">
+          <div class="art-shade"></div>
+          <div class="hero-content">
+            <nav class="topbar" aria-label="Diario">
+              <div class="brand-small"><span aria-hidden="true">❄</span> mi refugio</div>
+              <button id="lock-button" class="text-button" type="button">Cerrar diario</button>
+            </nav>
+            <div class="journal-heading">
+              <p class="eyebrow">UN MOMENTO DE CALMA</p>
+              <h1 id="journal-title">Hola, <span>soñadora.</span></h1>
+              <p class="journal-subtitle">¿Qué cuenta hoy tu corazón?</p>
+            </div>
+          </div>
         </header>
 
-        <div class="journal-heading">
-          <p class="eyebrow">TU ESPACIO SEGURO</p>
-          <h1 id="journal-title">Hola, <span>tú.</span></h1>
-          <p class="journal-subtitle">¿Qué te gustaría recordar de hoy?</p>
-        </div>
+        <div class="journal-content">
+          <form id="entry-form" class="entry-form">
+            <label class="visually-hidden" for="entry-title">Título de la entrada</label>
+            <input id="entry-title" name="title" maxlength="80" placeholder="Ponle un título a tu día..." autocomplete="off">
+            <label class="visually-hidden" for="entry-body">Escribe lo que tienes en mente</label>
+            <textarea id="entry-body" name="body" rows="6" placeholder="Deja aquí tus pensamientos... este espacio es solo tuyo." required></textarea>
+            <div class="entry-form__footer">
+              <span id="today-date"></span>
+              <button class="button button--primary button--save" type="submit">Guardar recuerdo <span aria-hidden="true">✧</span></button>
+            </div>
+          </form>
 
-        <form id="entry-form" class="entry-form">
-          <label class="visually-hidden" for="entry-title">Título de la entrada</label>
-          <input id="entry-title" name="title" maxlength="80" placeholder="Ponle un título a tu día..." autocomplete="off">
-          <label class="visually-hidden" for="entry-body">Escribe lo que tienes en mente</label>
-          <textarea id="entry-body" name="body" rows="6" placeholder="Escribe lo que tienes en mente. Este espacio es solo tuyo..." required></textarea>
-          <div class="entry-form__footer">
-            <span id="today-date"></span>
-            <button class="button button--primary button--save" type="submit">Guardar momento <span aria-hidden="true">↗</span></button>
+          <div class="entries-heading">
+            <h2>Recuerdos bajo la nieve</h2>
+            <span id="entry-count" class="entry-count"></span>
           </div>
-        </form>
-
-        <div class="entries-heading">
-          <h2>Tus momentos</h2>
-          <span id="entry-count" class="entry-count"></span>
+          <div id="entries-list" class="entries-list" aria-live="polite"></div>
         </div>
-        <div id="entries-list" class="entries-list" aria-live="polite"></div>
       </section>
     </main>
     <script src="app.js"></script>

@@ -1,8 +1,9 @@
 # Mi diario
 
-Diario personal diseñado para teléfonos. Al abrirlo por primera vez, el dueño
-crea una contraseña de al menos 8 caracteres. Las entradas se cifran con
-AES-GCM en el navegador y se guardan en el almacenamiento local de ese teléfono.
+Diario personal diseñado para teléfonos, con ilustraciones originales de auroras
+boreales y montañas nevadas. Al abrirlo por primera vez, el dueño crea una
+contraseña de al menos 8 caracteres. Las entradas se cifran con AES-GCM en el
+navegador y se guardan en el almacenamiento local de ese teléfono.
 
 ## Uso
 
