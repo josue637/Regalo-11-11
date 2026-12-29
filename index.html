@@ -66,20 +66,33 @@
         </header>
 
         <div class="journal-content">
-          <form id="entry-form" class="entry-form">
-            <p id="editor-label" class="editor-label" hidden>Editando recuerdo</p>
-            <label class="visually-hidden" for="entry-title">Título de la entrada</label>
-            <input id="entry-title" name="title" maxlength="80" placeholder="Ponle un título a tu día..." autocomplete="off">
-            <label class="visually-hidden" for="entry-body">Escribe lo que tienes en mente</label>
-            <textarea id="entry-body" name="body" rows="6" placeholder="Deja aquí tus pensamientos... este espacio es solo tuyo." required></textarea>
-            <div class="entry-form__footer">
-              <span id="today-date"></span>
-              <div class="editor-actions">
-                <button id="cancel-edit" class="button button--cancel" type="button" hidden>Cancelar</button>
-                <button id="save-entry" class="button button--primary button--save" type="submit">Guardar recuerdo <span aria-hidden="true">✧</span></button>
+          <div class="entry-stage">
+            <iframe
+              id="journal-video"
+              class="entry-stage__video"
+              title="Vídeo de fondo del diario"
+              data-src="https://www.youtube-nocookie.com/embed/qScYRwe6d5Q?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=qScYRwe6d5Q&amp;controls=0&amp;playsinline=1&amp;rel=0"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              loading="lazy"
+              tabindex="-1"
+              aria-hidden="true">
+            </iframe>
+            <form id="entry-form" class="entry-form">
+              <p id="editor-label" class="editor-label" hidden>Editando recuerdo</p>
+              <label class="visually-hidden" for="entry-title">Título de la entrada</label>
+              <input id="entry-title" name="title" maxlength="80" placeholder="Ponle un título a tu día..." autocomplete="off">
+              <label class="visually-hidden" for="entry-body">Escribe lo que tienes en mente</label>
+              <textarea id="entry-body" name="body" rows="6" placeholder="Deja aquí tus pensamientos... este espacio es solo tuyo." required></textarea>
+              <div class="entry-form__footer">
+                <span id="today-date"></span>
+                <div class="editor-actions">
+                  <button id="cancel-edit" class="button button--cancel" type="button" hidden>Cancelar</button>
+                  <button id="save-entry" class="button button--primary button--save" type="submit">Guardar recuerdo <span aria-hidden="true">✧</span></button>
+                </div>
               </div>
-            </div>
-          </form>
+            </form>
+          </div>
 
           <div class="entries-heading">
             <h2>Recuerdos bajo la nieve</h2>

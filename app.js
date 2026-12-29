@@ -8,6 +8,7 @@ const phoneOnly = document.querySelector("#phone-only");
 const accessScreen = document.querySelector("#access-screen");
 const journalScreen = document.querySelector("#journal-screen");
 const loginVideo = document.querySelector("#login-video");
+const journalVideo = document.querySelector("#journal-video");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const accessForm = document.querySelector("#access-form");
 const passwordInput = document.querySelector("#password");
@@ -56,6 +57,18 @@ function updateLoginVideo() {
         console.error("No se pudo reproducir el vídeo del inicio de sesión.", error);
       }
     });
+  }
+}
+
+function updateJournalVideo() {
+  const shouldPlay = !app.hidden && !journalScreen.hidden &&
+    !document.hidden && !reducedMotion.matches;
+  if (shouldPlay) {
+    if (!journalVideo.hasAttribute("src")) {
+      journalVideo.src = journalVideo.dataset.src;
+    }
+  } else {
+    journalVideo.removeAttribute("src");
   }
 }
 
@@ -175,6 +188,7 @@ function lockDiary() {
   passwordInput.value = "";
   confirmInput.value = "";
   updateLoginVideo();
+  updateJournalVideo();
 }
 
 function renderEntries() {
@@ -287,6 +301,7 @@ accessForm.addEventListener("submit", async event => {
     accessScreen.hidden = true;
     journalScreen.hidden = false;
     updateLoginVideo();
+    updateJournalVideo();
     renderEntries();
     document.querySelector("#entry-body").focus();
   } catch (error) {
@@ -347,12 +362,19 @@ async function deleteEntry(id) {
 document.querySelector("#lock-button").addEventListener("click", lockDiary);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) lockDiary();
-  else updateLoginVideo();
+  else {
+    updateLoginVideo();
+    updateJournalVideo();
+  }
 });
 window.matchMedia("(max-width: 600px) and (pointer: coarse)")
   .addEventListener("change", updateDeviceView);
-reducedMotion.addEventListener("change", updateLoginVideo);
+reducedMotion.addEventListener("change", () => {
+  updateLoginVideo();
+  updateJournalVideo();
+});
 
 configureAccess();
 updateDeviceView();
 updateLoginVideo();
+updateJournalVideo();
