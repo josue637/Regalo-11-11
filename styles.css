@@ -118,7 +118,7 @@ button { cursor: pointer; }
   aspect-ratio: 1;
   background: url("assets/snowflake-watermark.svg") center / contain no-repeat;
   content: "";
-  opacity: .13;
+  opacity: .19;
   pointer-events: none;
   transform: translate(-50%, -50%);
 }
