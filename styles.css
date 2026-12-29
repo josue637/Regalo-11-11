@@ -164,6 +164,17 @@ h1, h2, p { margin-top: 0; }
 .button--primary:active { background: #205a6a; }
 .access-form .button { margin-top: 5px; }
 .button:disabled { cursor: wait; opacity: .65; }
+#access-submit {
+  transition: background .18s ease, transform .14s ease, box-shadow .18s ease;
+}
+#access-submit:hover:not(:disabled) {
+  background: linear-gradient(110deg, #4f96a6, #377c8d);
+}
+#access-submit:active:not(:disabled) {
+  background: linear-gradient(110deg, #69b0be, #4b91a2);
+  box-shadow: 0 2px 8px #286a7c20;
+  transform: scale(.97);
+}
 
 .error-message {
   margin: 0;
@@ -373,4 +384,8 @@ h1, h2, p { margin-top: 0; }
   .hero-content { padding-right: 17px; padding-left: 17px; }
   .entry-form { padding: 11px; }
   .button--save { padding: 0 9px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #access-submit { transition: none; }
 }
