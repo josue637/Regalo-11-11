@@ -391,23 +391,26 @@ h1, h2, p { margin-top: 0; }
 }
 .entry-card__actions { display: flex; gap: 14px; margin-top: 8px; }
 .edit-button, .delete-button {
-  padding: 5px 0;
-  border: 0;
-  background: transparent;
-  font-size: 9px;
-}
-.edit-button {
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 1px solid;
   border-radius: 999px;
-  color: var(--accent-dark);
+  background: #fbfeff;
+  font-size: 9px;
   transition: background .18s ease, box-shadow .18s ease, transform .15s ease;
 }
-.edit-button:hover, .edit-button:focus-visible {
+.edit-button {
+  border-color: #9fc5cc;
+  color: var(--accent-dark);
+}
+.edit-button:hover, .edit-button:focus-visible, .delete-button:hover, .delete-button:focus-visible {
   background: #dceef1;
   box-shadow: 0 0 0 5px #dceef1;
   outline: none;
 }
-.edit-button:active { transform: scale(.94); }
+.edit-button:active, .delete-button:active { transform: scale(.94); }
 .delete-button {
+  border-color: #d7b6b8;
   color: #9a6470;
 }
 
@@ -451,5 +454,5 @@ h1, h2, p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   #access-submit { transition: none; }
   .text-button { animation: none; }
-  .edit-button { transition: none; }
+  .edit-button, .delete-button { transition: none; }
 }
