@@ -2,11 +2,11 @@
 
 Diario personal diseñado para teléfonos, con ilustraciones originales de auroras
 boreales y montañas nevadas, además de un vídeo MP4 sin sonido con copos de nieve
-en bucle en el acceso. El editor incluye el vídeo de YouTube elegido como fondo
-silencioso; solo se carga después de desbloquear el diario y requiere conexión a
-internet. Al abrirlo por primera vez, el dueño crea una contraseña de al menos
-8 caracteres. Las entradas se cifran con AES-GCM en el navegador y se guardan en
-el almacenamiento local de ese teléfono.
+en bucle en el acceso. Debajo del formulario hay un panel visible con el vídeo
+de YouTube elegido, en silencio y en bucle; solo se carga después de desbloquear
+el diario y requiere conexión a internet. Al abrirlo por primera vez, el dueño
+crea una contraseña de al menos 8 caracteres. Las entradas se cifran con
+AES-GCM en el navegador y se guardan en el almacenamiento local de ese teléfono.
 
 ## Uso
 

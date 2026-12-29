@@ -273,20 +273,18 @@ h1, h2, p { margin-top: 0; }
 .journal-subtitle { margin: 0; color: #eefaff; font-size: 11px; }
 
 .journal-content { padding: 18px 20px 35px; }
-.entry-stage {
+.journal-video-panel {
   position: relative;
-  isolation: isolate;
-  min-height: 250px;
+  min-height: 190px;
+  margin-top: 15px;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  border-radius: 17px;
-  background:
-    linear-gradient(145deg, #294d6b40, #4a93a444),
-    url("assets/aurora-journal.svg") center / cover no-repeat;
+  border: 1px solid #b8d5df;
+  border-radius: 15px;
+  background: #193b55 url("assets/aurora-journal.svg") center / cover no-repeat;
 }
-.entry-stage__video {
+.journal-video {
   position: absolute;
-  z-index: -1;
   top: 0;
   left: 50%;
   width: auto;
@@ -297,23 +295,12 @@ h1, h2, p { margin-top: 0; }
   transform: translateX(-50%);
   pointer-events: none;
 }
-.entry-stage::after {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: #15395030;
-  content: "";
-  pointer-events: none;
-}
 .entry-form {
-  position: relative;
-  z-index: 1;
   padding: 13px;
-  border: 1px solid #e8f7f8bd;
+  border: 1px solid #dcebee;
   border-radius: 16px;
-  background: #f8fdfee0;
-  box-shadow: 0 7px 22px #193b5324;
-  backdrop-filter: blur(4px);
+  background: #ffffffed;
+  box-shadow: 0 7px 22px #31556b0c;
 }
 .entry-form input, .entry-form textarea {
   display: block;
