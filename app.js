@@ -18,6 +18,11 @@ const accessDescription = document.querySelector("#access-description");
 const accessSubmit = document.querySelector("#access-submit");
 const accessError = document.querySelector("#access-error");
 const entryForm = document.querySelector("#entry-form");
+const entryTitleInput = document.querySelector("#entry-title");
+const entryBodyInput = document.querySelector("#entry-body");
+const editorLabel = document.querySelector("#editor-label");
+const cancelEditButton = document.querySelector("#cancel-edit");
+const saveEntryButton = document.querySelector("#save-entry");
 const entriesList = document.querySelector("#entries-list");
 const entryCount = document.querySelector("#entry-count");
 const todayDate = document.querySelector("#today-date");
@@ -25,6 +30,7 @@ const todayDate = document.querySelector("#today-date");
 let diaryKey = null;
 let entries = [];
 let diaryExists = false;
+let editingEntryId = null;
 
 function onPhone() {
   return window.matchMedia("(max-width: 600px) and (pointer: coarse)").matches;
@@ -163,6 +169,7 @@ function clearAccessError() {
 function lockDiary() {
   diaryKey = null;
   entries = [];
+  resetEntryEditor();
   journalScreen.hidden = true;
   accessScreen.hidden = false;
   passwordInput.value = "";
@@ -196,15 +203,49 @@ function renderEntries() {
     }).format(new Date(entry.createdAt));
     const body = document.createElement("p");
     body.textContent = entry.body;
+    const actions = document.createElement("div");
+    actions.className = "entry-card__actions";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "edit-button";
+    edit.textContent = "Editar recuerdo";
+    edit.addEventListener("click", () => editEntry(entry.id));
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "delete-button";
     remove.textContent = "Borrar momento";
     remove.addEventListener("click", () => deleteEntry(entry.id));
     top.append(title, date);
-    card.append(top, body, remove);
+    actions.append(edit, remove);
+    card.append(top, body, actions);
     entriesList.append(card);
   }
+}
+
+function resetEntryEditor() {
+  editingEntryId = null;
+  entryTitleInput.value = "";
+  entryBodyInput.value = "";
+  editorLabel.hidden = true;
+  cancelEditButton.hidden = true;
+  saveEntryButton.textContent = "Guardar recuerdo ✧";
+}
+
+function editEntry(id) {
+  const entry = entries.find(item => item.id === id);
+  if (!entry || !diaryKey) return;
+
+  editingEntryId = entry.id;
+  entryTitleInput.value = entry.title;
+  entryBodyInput.value = entry.body;
+  editorLabel.hidden = false;
+  cancelEditButton.hidden = false;
+  saveEntryButton.textContent = "Guardar cambios";
+  entryForm.scrollIntoView({
+    behavior: reducedMotion.matches ? "auto" : "smooth",
+    block: "center"
+  });
+  entryTitleInput.focus({ preventScroll: true });
 }
 
 accessForm.addEventListener("submit", async event => {
@@ -259,28 +300,34 @@ entryForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!diaryKey) return;
 
-  const bodyInput = document.querySelector("#entry-body");
-  const titleInput = document.querySelector("#entry-title");
-  const newEntry = {
-    id: crypto.randomUUID(),
-    title: titleInput.value.trim(),
-    body: bodyInput.value.trim(),
-    createdAt: new Date().toISOString()
-  };
-  if (!newEntry.body) return;
+  const body = entryBodyInput.value.trim();
+  if (!body) return;
 
-  const nextEntries = [newEntry, ...entries];
+  const nextEntries = editingEntryId
+    ? entries.map(entry => entry.id === editingEntryId
+      ? { ...entry, title: entryTitleInput.value.trim(), body }
+      : entry)
+    : [{
+      id: crypto.randomUUID(),
+      title: entryTitleInput.value.trim(),
+      body,
+      createdAt: new Date().toISOString()
+    }, ...entries];
   try {
     await saveDiary(nextEntries);
     entries = nextEntries;
-    titleInput.value = "";
-    bodyInput.value = "";
+    resetEntryEditor();
     renderEntries();
-    bodyInput.focus();
+    entryBodyInput.focus();
   } catch (error) {
     showAccessError(`No se pudo guardar tu momento: ${error.message}`);
     lockDiary();
   }
+});
+
+cancelEditButton.addEventListener("click", () => {
+  resetEntryEditor();
+  entryTitleInput.focus();
 });
 
 async function deleteEntry(id) {
@@ -289,6 +336,7 @@ async function deleteEntry(id) {
   try {
     await saveDiary(nextEntries);
     entries = nextEntries;
+    if (editingEntryId === id) resetEntryEditor();
     renderEntries();
   } catch (error) {
     showAccessError(`No se pudo borrar el momento: ${error.message}`);

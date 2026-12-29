@@ -242,12 +242,23 @@ h1, h2, p { margin-top: 0; }
 }
 .brand-small span { margin-right: 5px; color: #c7f1ee; }
 .text-button {
-  padding: 8px 0 8px 10px;
-  border: 0;
-  background: transparent;
+  padding: 7px 11px;
+  border: 1px solid #e6f8ff99;
+  border-radius: 999px;
+  background: #193d584a;
   color: #f1fcff;
   font-size: 10px;
   text-shadow: 0 1px 8px #10283d70;
+  animation: lock-border-glow 2.8s ease-in-out infinite;
+}
+.text-button:hover, .text-button:focus-visible {
+  background: #e6f8ff2b;
+  outline: 2px solid #e6f8ff99;
+  outline-offset: 2px;
+}
+@keyframes lock-border-glow {
+  0%, 100% { border-color: #e6f8ff70; box-shadow: 0 0 0 0 #c9f5ff00; }
+  50% { border-color: #f4fdff; box-shadow: 0 0 10px 2px #c9f5ff55; }
 }
 
 .journal-heading .eyebrow { margin-bottom: 8px; color: #c5f3ea; }
@@ -297,8 +308,23 @@ h1, h2, p { margin-top: 0; }
   border-top: 1px solid var(--line);
 }
 .entry-form__footer > span { color: var(--muted); font-size: 9px; }
+.editor-label {
+  margin: 0 0 5px;
+  color: var(--accent-dark);
+  font-size: 10px;
+  font-weight: 700;
+}
+.editor-actions { display: flex; align-items: center; gap: 7px; }
 .button--save { min-height: 37px; padding: 0 11px; font-size: 10px; }
 .button--save span { margin-left: 6px; }
+.button--cancel {
+  min-height: 37px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+}
 
 .entries-heading {
   display: flex;
@@ -363,13 +389,16 @@ h1, h2, p { margin-top: 0; }
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
-.delete-button {
-  margin-top: 8px;
+.entry-card__actions { display: flex; gap: 14px; margin-top: 8px; }
+.edit-button, .delete-button {
   padding: 5px 0;
   border: 0;
   background: transparent;
-  color: #9a6470;
   font-size: 9px;
+}
+.edit-button { color: var(--accent-dark); }
+.delete-button {
+  color: #9a6470;
 }
 
 .phone-only {
@@ -406,8 +435,10 @@ h1, h2, p { margin-top: 0; }
   .hero-content { padding-right: 17px; padding-left: 17px; }
   .entry-form { padding: 11px; }
   .button--save { padding: 0 9px; font-size: 9px; }
+  .button--cancel { padding: 0 7px; font-size: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #access-submit { transition: none; }
+  .text-button { animation: none; }
 }
