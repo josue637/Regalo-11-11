@@ -7,6 +7,8 @@ const app = document.querySelector("#app");
 const phoneOnly = document.querySelector("#phone-only");
 const accessScreen = document.querySelector("#access-screen");
 const journalScreen = document.querySelector("#journal-screen");
+const loginVideo = document.querySelector("#login-video");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const accessForm = document.querySelector("#access-form");
 const passwordInput = document.querySelector("#password");
 const confirmInput = document.querySelector("#confirm-password");
@@ -33,6 +35,22 @@ function updateDeviceView() {
   phoneOnly.hidden = phone;
   app.hidden = !phone;
   if (!phone) lockDiary();
+  updateLoginVideo();
+}
+
+function updateLoginVideo() {
+  if (app.hidden || accessScreen.hidden || document.hidden || reducedMotion.matches) {
+    loginVideo.pause();
+    return;
+  }
+
+  if (loginVideo.paused) {
+    loginVideo.play().catch(error => {
+      if (error.name !== "NotAllowedError") {
+        console.error("No se pudo reproducir el vídeo del inicio de sesión.", error);
+      }
+    });
+  }
 }
 
 function readStoredDiary() {
@@ -149,6 +167,7 @@ function lockDiary() {
   accessScreen.hidden = false;
   passwordInput.value = "";
   confirmInput.value = "";
+  updateLoginVideo();
 }
 
 function renderEntries() {
@@ -226,6 +245,7 @@ accessForm.addEventListener("submit", async event => {
 
     accessScreen.hidden = true;
     journalScreen.hidden = false;
+    updateLoginVideo();
     renderEntries();
     document.querySelector("#entry-body").focus();
   } catch (error) {
@@ -279,9 +299,12 @@ async function deleteEntry(id) {
 document.querySelector("#lock-button").addEventListener("click", lockDiary);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) lockDiary();
+  else updateLoginVideo();
 });
 window.matchMedia("(max-width: 600px) and (pointer: coarse)")
   .addEventListener("change", updateDeviceView);
+reducedMotion.addEventListener("change", updateLoginVideo);
 
 configureAccess();
 updateDeviceView();
+updateLoginVideo();

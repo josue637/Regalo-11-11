@@ -51,7 +51,7 @@ button { cursor: pointer; }
   border-radius: 0 0 28px 28px;
 }
 
-.access-art > img, .journal-hero > img {
+.access-art > video, .journal-hero > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -59,7 +59,10 @@ button { cursor: pointer; }
   object-fit: cover;
 }
 
-.access-art > img { object-position: center 55%; }
+.access-art > video {
+  object-position: center 55%;
+  pointer-events: none;
+}
 
 .art-shade {
   position: absolute;
@@ -69,6 +72,7 @@ button { cursor: pointer; }
 
 .access-art__caption {
   position: absolute;
+  z-index: 2;
   right: 28px;
   bottom: 23px;
   left: 28px;
