@@ -113,14 +113,14 @@ button { cursor: pointer; }
   position: absolute;
   z-index: 0;
   left: 50%;
-  bottom: -60px;
-  width: 260px;
+  top: 50%;
+  width: 335px;
   aspect-ratio: 1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%236498a4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 8v84M13.6 29l72.8 42M13.6 71l72.8-42M50 8l-7 9m7-9 7 9M50 92l-7-9m7 9 7-9M13.6 29l12 1m-12-1 4 11m56 31 12 1m-12-1 4 11M13.6 71l12-1m-12 1 4-11m56-31 12-1m-12 1 4-11'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("assets/snowflake-watermark.svg") center / contain no-repeat;
   content: "";
-  opacity: .24;
+  opacity: .13;
   pointer-events: none;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
 }
 .access-content > * {
   position: relative;
