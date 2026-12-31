@@ -4,9 +4,13 @@ Diario personal diseñado para teléfonos, con ilustraciones originales de auror
 boreales y montañas nevadas, además de un vídeo MP4 sin sonido con copos de nieve
 en bucle en el acceso. El vídeo de YouTube elegido cubre como fondo toda la
 página del diario, en silencio y en bucle; solo se carga después de desbloquear
-el diario y requiere conexión a internet. Al abrirlo por primera vez, el dueño
-crea una contraseña de al menos 8 caracteres. Las entradas se cifran con
-AES-GCM en el navegador y se guardan en el almacenamiento local de ese teléfono.
+el diario y requiere conexión a internet. Al abrirlo por primera vez, se crea
+una contraseña de al menos 8 caracteres. En la pantalla de acceso se puede
+elegir «Crear otro diario con contraseña» para guardar más diarios privados en
+el mismo teléfono, cada uno cifrado por separado con AES-GCM. No hace falta un
+nombre de usuario; las contraseñas deben ser distintas para identificar cada
+diario. Los datos se guardan solo en ese navegador y teléfono: no hay
+sincronización ni recuperación de contraseña entre dispositivos.
 
 ## Uso
 

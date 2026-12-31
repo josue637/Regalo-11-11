@@ -1,4 +1,5 @@
 const STORAGE_KEY = "mi-diario-seguro";
+const ACCOUNTS_STORAGE_KEY = "mi-diario-cuentas";
 const PBKDF2_ITERATIONS = 310_000;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -18,6 +19,7 @@ const accessTitle = document.querySelector("#access-title");
 const accessDescription = document.querySelector("#access-description");
 const accessSubmit = document.querySelector("#access-submit");
 const accessError = document.querySelector("#access-error");
+const accessToggle = document.querySelector("#access-toggle");
 const entryForm = document.querySelector("#entry-form");
 const entryTitleInput = document.querySelector("#entry-title");
 const entryBodyInput = document.querySelector("#entry-body");
@@ -29,8 +31,10 @@ const entryCount = document.querySelector("#entry-count");
 const todayDate = document.querySelector("#today-date");
 
 let diaryKey = null;
+let diaryAccountId = null;
 let entries = [];
-let diaryExists = false;
+let diariesExist = false;
+let creatingDiary = false;
 let editingEntryId = null;
 
 function onPhone() {
@@ -87,6 +91,27 @@ function readStoredDiary() {
   }
 }
 
+function readStoredAccounts() {
+  const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+  if (raw) {
+    try {
+      const accounts = JSON.parse(raw);
+      if (!Array.isArray(accounts) || accounts.some(account =>
+        typeof account.id !== "string" || typeof account.salt !== "string" ||
+        typeof account.iv !== "string" || typeof account.data !== "string"
+      )) {
+        throw new Error("El formato de los diarios no es válido.");
+      }
+      return accounts;
+    } catch (error) {
+      throw new Error("No se pudieron leer los diarios guardados en este teléfono.", { cause: error });
+    }
+  }
+
+  const legacyDiary = readStoredDiary();
+  return legacyDiary ? [{ id: "legacy", ...legacyDiary }] : [];
+}
+
 function bytesToBase64(bytes) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
@@ -140,33 +165,45 @@ async function decryptEntries(key, stored) {
   return result;
 }
 
-async function saveDiary(nextEntries, key = diaryKey, saltValue) {
+async function saveDiary(nextEntries, key = diaryKey) {
   const encrypted = await encryptEntries(key, nextEntries);
-  const stored = readStoredDiary();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    salt: saltValue ?? stored.salt,
-    ...encrypted
-  }));
+  const accounts = readStoredAccounts();
+  const accountIndex = accounts.findIndex(account => account.id === diaryAccountId);
+  if (accountIndex < 0) throw new Error("No se encontró el diario que intentas guardar.");
+  accounts[accountIndex] = { ...accounts[accountIndex], ...encrypted };
+  localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
+  localStorage.removeItem(STORAGE_KEY);
 }
 
 function configureAccess() {
   try {
-    diaryExists = Boolean(readStoredDiary());
+    diariesExist = readStoredAccounts().length > 0;
   } catch (error) {
     showAccessError(error.message);
-    diaryExists = true;
+    diariesExist = true;
   }
-  confirmWrap.hidden = diaryExists;
-  confirmInput.required = !diaryExists;
-  accessTitle.textContent = diaryExists ? "Qué alegría\nverte de nuevo." : "Tu refugio\nsecreto.";
-  accessDescription.textContent = diaryExists
-    ? "Escribe tu contraseña y vuelve a tu rincón entre la nieve."
-    : "Crea una contraseña para guardar aquí tus pensamientos. Solo tú podrás abrir este pequeño refugio.";
-  accessSubmit.textContent = diaryExists ? "Abrir mi diario" : "Crear mi diario";
-  passwordInput.autocomplete = diaryExists ? "current-password" : "new-password";
+  creatingDiary = !diariesExist;
+  updateAccessMode();
   todayDate.textContent = new Intl.DateTimeFormat("es", {
     day: "numeric", month: "long", year: "numeric"
   }).format(new Date());
+}
+
+function updateAccessMode() {
+  confirmWrap.hidden = !creatingDiary;
+  confirmInput.required = creatingDiary;
+  accessTitle.textContent = creatingDiary
+    ? (diariesExist ? "Un rincón\nnuevo." : "Tu refugio\nsecreto.")
+    : "Qué alegría\nverte de nuevo.";
+  accessDescription.textContent = creatingDiary
+    ? (diariesExist
+      ? "Crea una contraseña nueva para abrir tu propio diario privado en este teléfono. Los demás diarios no cambiarán."
+      : "Crea una contraseña para guardar aquí tus pensamientos. Solo tú podrás abrir este pequeño refugio.")
+    : "Escribe tu contraseña y vuelve a tu rincón entre la nieve.";
+  accessSubmit.textContent = creatingDiary ? "Crear mi diario" : "Abrir mi diario";
+  passwordInput.autocomplete = creatingDiary ? "new-password" : "current-password";
+  accessToggle.hidden = !diariesExist;
+  accessToggle.textContent = creatingDiary ? "Ya tengo un diario" : "Crear otro diario con contraseña";
 }
 
 function showAccessError(message) {
@@ -181,12 +218,14 @@ function clearAccessError() {
 
 function lockDiary() {
   diaryKey = null;
+  diaryAccountId = null;
   entries = [];
   resetEntryEditor();
   journalScreen.hidden = true;
   accessScreen.hidden = false;
   passwordInput.value = "";
   confirmInput.value = "";
+  updateAccessMode();
   updateLoginVideo();
   updateJournalVideo();
 }
@@ -269,33 +308,64 @@ accessForm.addEventListener("submit", async event => {
 
   try {
     const password = passwordInput.value;
-    if (!diaryExists) {
+    if (creatingDiary) {
       if (password.length < 8) {
         throw new Error("Tu contraseña debe tener al menos 8 caracteres.");
       }
       if (password !== confirmInput.value) {
         throw new Error("Las contraseñas no coinciden.");
       }
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      diaryKey = await deriveKey(password, salt);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        salt: bytesToBase64(salt),
-        ...(await encryptEntries(diaryKey, []))
-      }));
-      entries = [];
-    } else {
-      const stored = readStoredDiary();
-      if (!stored) throw new Error("No se encontró el diario guardado en este teléfono.");
-      diaryKey = await deriveKey(password, base64ToBytes(stored.salt));
-      try {
-        entries = await decryptEntries(diaryKey, stored);
-      } catch (error) {
-        diaryKey = null;
-        if (error instanceof DOMException && error.name === "OperationError") {
-          throw new Error("La contraseña no es correcta.");
+      const accounts = readStoredAccounts();
+      for (const account of accounts) {
+        const existingKey = await deriveKey(password, base64ToBytes(account.salt));
+        try {
+          await decryptEntries(existingKey, account);
+          throw new Error("Ya existe un diario con esa contraseña. Elige otra para mantenerlos separados.");
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "OperationError") {
+            continue;
+          }
+          throw error;
         }
-        throw error;
       }
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const newKey = await deriveKey(password, salt);
+      const encrypted = await encryptEntries(newKey, []);
+      const newAccountId = crypto.randomUUID();
+      accounts.push({
+        id: newAccountId,
+        salt: bytesToBase64(salt),
+        ...encrypted
+      });
+      localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
+      localStorage.removeItem(STORAGE_KEY);
+      diaryKey = newKey;
+      diaryAccountId = newAccountId;
+      entries = [];
+      diariesExist = true;
+      creatingDiary = false;
+    } else {
+      const accounts = readStoredAccounts();
+      if (accounts.length === 0) {
+        throw new Error("No se encontró ningún diario guardado en este teléfono.");
+      }
+      let unlocked = false;
+      for (const account of accounts) {
+        const key = await deriveKey(password, base64ToBytes(account.salt));
+        try {
+          entries = await decryptEntries(key, account);
+          diaryKey = key;
+          diaryAccountId = account.id;
+          unlocked = true;
+          break;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "OperationError") {
+            continue;
+          }
+          throw error;
+        }
+      }
+      if (!unlocked) throw new Error("La contraseña no es correcta.");
     }
 
     accessScreen.hidden = true;
@@ -308,7 +378,17 @@ accessForm.addEventListener("submit", async event => {
     showAccessError(error.message || "No se pudo abrir el diario. Inténtalo de nuevo.");
   } finally {
     accessSubmit.disabled = false;
+    if (!accessScreen.hidden) updateAccessMode();
   }
+});
+
+accessToggle.addEventListener("click", () => {
+  creatingDiary = !creatingDiary;
+  clearAccessError();
+  passwordInput.value = "";
+  confirmInput.value = "";
+  updateAccessMode();
+  passwordInput.focus();
 });
 
 entryForm.addEventListener("submit", async event => {

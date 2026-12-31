@@ -186,6 +186,22 @@ h1, h2, p { margin-top: 0; }
 .button--primary:active { background: #205a6a; }
 .access-form .button { margin-top: 5px; }
 .button:disabled { cursor: wait; opacity: .65; }
+.access-toggle {
+  display: block;
+  margin: 13px auto 0;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-dark);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.access-toggle:hover, .access-toggle:focus-visible {
+  color: #174e60;
+  outline: 2px solid #9fc5cc;
+  outline-offset: 2px;
+}
 #access-submit {
   transition: background .18s ease, transform .14s ease, box-shadow .18s ease;
 }
